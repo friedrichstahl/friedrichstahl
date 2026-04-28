@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friedrich Stahl — Enterprise AI Sales</title>
+<meta name="description" content="Senior Enterprise AI Sales Executive. I build AI revenue engines in DACH from zero.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-card: #111111;
+    --bg-card-hover: #1a1a1a;
+    --border: #222222;
+    --border-accent: #333333;
+    --text: #e8e8e8;
+    --text-muted: #888888;
+    --text-dim: #555555;
+    --accent: #c8ff00;
+    --accent-dim: #a3cc00;
+    --accent-glow: rgba(200, 255, 0, 0.08);
+    --red: #ff4444;
+    --orange: #ff9500;
+    --green: #34d399;
+    --blue: #60a5fa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 2rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.1rem; letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  nav .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul li a {
+    color: var(--text-muted); text-decoration: none; font-size: 0.82rem;
+    letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s;
+  }
+  nav ul li a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    nav { padding: 1rem 1.2rem; }
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding: 8rem 2rem 4rem;
+    max-width: 1200px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 2rem; height: 1px; background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05; letter-spacing: -0.03em;
+    margin-bottom: 2rem; max-width: 800px;
+    font-weight: 400;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--text-muted);
+    max-width: 560px; line-height: 1.7; margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    background: var(--accent); color: var(--bg);
+    text-decoration: none; font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    border: none; cursor: pointer; transition: all 0.3s;
+  }
+  .hero-cta:hover { filter: brightness(1.15); transform: translateY(-1px); }
+  .hero-cta svg { width: 16px; height: 16px; }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-dim); font-size: 0.7rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+
+  /* ─── SECTION LAYOUT ─── */
+  section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before {
+    content: ''; width: 1.5rem; height: 1px; background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em; margin-bottom: 3rem;
+    font-weight: 400;
+  }
+
+  .divider {
+    max-width: 1200px; margin: 0 auto;
+    border: none; border-top: 1px solid var(--border);
+  }
+
+  /* ─── KPI TILES ─── */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .kpi-tile {
+    background: var(--bg); padding: 2.5rem 2rem;
+    transition: background 0.3s;
+  }
+  .kpi-tile:hover { background: var(--bg-card); }
+  .kpi-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.8rem; color: var(--accent);
+    letter-spacing: -0.03em; line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .kpi-label {
+    font-size: 0.82rem; color: var(--text-muted);
+    letter-spacing: 0.02em; line-height: 1.5;
+  }
+
+  /* ─── CAREER TIMELINE ─── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-entry {
+    display: grid; grid-template-columns: 200px 1fr;
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0; gap: 2rem;
+    transition: background 0.3s;
+  }
+  .timeline-entry:hover { background: var(--accent-glow); }
+  .timeline-date {
+    font-size: 0.8rem; color: var(--text-dim);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding-top: 0.3rem;
+  }
+  .timeline-content h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem; margin-bottom: 0.3rem;
+    font-weight: 400; letter-spacing: -0.01em;
+  }
+  .timeline-role {
+    color: var(--accent); font-size: 0.82rem;
+    letter-spacing: 0.04em; margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .timeline-desc {
+    color: var(--text-muted); font-size: 0.92rem;
+    max-width: 600px; line-height: 1.7;
+  }
+  .timeline-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;
+  }
+  .timeline-tags span {
+    font-size: 0.7rem; padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border-accent);
+    color: var(--text-muted); letter-spacing: 0.04em;
+  }
+  @media (max-width: 768px) {
+    .timeline-entry { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+
+  /* ─── CASE STUDIES ─── */
+  .cases-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+  .case-card {
+    border: 1px solid var(--border); padding: 2.5rem;
+    background: var(--bg-card); transition: all 0.4s;
+    position: relative; overflow: hidden;
+  }
+  .case-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--accent);
+    transform: scaleY(0); transition: transform 0.4s;
+    transform-origin: top;
+  }
+  .case-card:hover::before { transform: scaleY(1); }
+  .case-card:hover { border-color: var(--border-accent); background: var(--bg-card-hover); }
+  .case-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 1.5rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .case-company {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem; font-weight: 400;
+  }
+  .case-badge {
+    font-size: 0.68rem; padding: 0.35rem 0.9rem;
+    background: rgba(200,255,0,0.1); color: var(--accent);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500;
+  }
+  .case-metrics {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem; margin-bottom: 1.5rem;
+    padding: 1.5rem 0; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .case-metric-val {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem; color: var(--accent); line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .case-metric-label { font-size: 0.75rem; color: var(--text-dim); }
+  .case-narrative {
+    color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;
+    max-width: 700px;
+  }
+  .case-meddpicc {
+    margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .meddpicc-tag {
+    font-size: 0.68rem; padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border-accent);
+    color: var(--text-dim); letter-spacing: 0.06em;
+  }
+  .meddpicc-tag.highlight { border-color: var(--accent); color: var(--accent); }
+
+  /* ─── MEDDPICC SCORER ─── */
+  .scorer-container {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+  .scorer-header {
+    padding: 2.5rem 2.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .scorer-header h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem; font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .scorer-header p {
+    color: var(--text-muted); font-size: 0.88rem;
+  }
+  .scorer-body { padding: 2rem 2.5rem; }
+
+  .scorer-row {
+    display: grid; grid-template-columns: 60px 1fr 120px;
+    align-items: center; gap: 1.5rem;
+    padding: 1.2rem 0; border-bottom: 1px solid var(--border);
+  }
+  .scorer-row:last-child { border-bottom: none; }
+  .scorer-letter {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem; color: var(--accent);
+    text-align: center;
+  }
+  .scorer-info h4 {
+    font-size: 0.92rem; font-weight: 500;
+    margin-bottom: 0.15rem;
+  }
+  .scorer-info p {
+    font-size: 0.75rem; color: var(--text-dim);
+    line-height: 1.4;
+  }
+  .scorer-select {
+    appearance: none;
+    background: var(--bg); border: 1px solid var(--border-accent);
+    color: var(--text); padding: 0.6rem 0.9rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    cursor: pointer; width: 100%; transition: border-color 0.3s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+  }
+  .scorer-select:focus {
+    outline: none; border-color: var(--accent);
+  }
+
+  .scorer-result {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .score-display {
+    display: flex; align-items: baseline; gap: 0.8rem;
+  }
+  .score-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: 3.5rem; line-height: 1;
+    transition: color 0.3s;
+  }
+  .score-max {
+    font-size: 1.2rem; color: var(--text-dim);
+  }
+  .score-verdict {
+    display: flex; flex-direction: column; align-items: flex-end;
+    gap: 0.3rem;
+  }
+  .verdict-label {
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-dim);
+  }
+  .verdict-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.3rem; transition: color 0.3s;
+  }
+  .score-bar-container {
+    padding: 0 2.5rem 2rem;
+  }
+  .score-bar-bg {
+    width: 100%; height: 4px; background: var(--border);
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%; background: var(--accent);
+    transition: width 0.6s ease, background 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    .scorer-row { grid-template-columns: 40px 1fr; gap: 0.8rem; }
+    .scorer-select { grid-column: 1 / -1; }
+    .scorer-body, .scorer-header, .scorer-result, .score-bar-container {
+      padding-left: 1.5rem; padding-right: 1.5rem;
+    }
+  }
+
+  /* ─── VERTICALS ─── */
+  .verticals-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .vertical-tile {
+    background: var(--bg); padding: 2rem 1.5rem;
+    text-align: center; transition: all 0.3s;
+  }
+  .vertical-tile:hover { background: var(--accent-glow); }
+  .vertical-icon {
+    font-size: 1.8rem; margin-bottom: 0.8rem;
+    filter: grayscale(1); transition: filter 0.3s;
+  }
+  .vertical-tile:hover .vertical-icon { filter: grayscale(0); }
+  .vertical-name {
+    font-size: 0.82rem; color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    text-align: center; padding: 8rem 2rem;
+  }
+  .contact-section h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    letter-spacing: -0.02em; margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+  .contact-section h2 em { color: var(--accent); font-style: italic; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 2rem;
+    flex-wrap: wrap; margin-top: 2rem;
+  }
+  .contact-link {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.04em;
+    padding: 0.7rem 1.5rem; border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .contact-link:hover {
+    color: var(--accent); border-color: var(--accent);
+    background: var(--accent-glow);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .footer-built {
+    font-size: 0.72rem; color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+  .footer-built a {
+    color: var(--accent); text-decoration: none;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1; transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="logo">Friedrich<span>.</span>Stahl</div>
+  <ul>
+    <li><a href="#metrics">Metrics</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#scorer">MEDDPICC Scorer</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-eyebrow">Munich · DACH · Enterprise AI Sales</div>
+  <h1>I build AI revenue<br>engines from <em>zero.</em></h1>
+  <p class="hero-sub">
+    Senior Enterprise Account Executive specializing in greenfield AI & Data platform sales across DACH. 
+    10+ years of building markets, winning first logos, and scaling pipeline where none existed.
+  </p>
+  <a href="#cases" class="hero-cta">
+    View Case Studies
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- ─── KPI SECTION ─── -->
+<hr class="divider">
+<section id="metrics" class="fade-in">
+  <div class="section-label">Track Record</div>
+  <h2 class="section-title">Numbers that matter.</h2>
+  <div class="kpi-grid">
+    <div class="kpi-tile">
+      <div class="kpi-number">€29M</div>
+      <div class="kpi-label">Enterprise deals closed across<br>three greenfield roles</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-number">€8M</div>
+      <div class="kpi-label">AI pipeline built in<br>150 days at Oracle</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-number">+268%</div>
+      <div class="kpi-label">Year-over-year pipeline<br>growth in AI products</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-number">12+</div>
+      <div class="kpi-label">Stakeholders navigated in<br>complex enterprise deals</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VERTICALS ─── -->
+<hr class="divider">
+<section class="fade-in">
+  <div class="section-label">Industries</div>
+  <h2 class="section-title">Where I sell.</h2>
+  <div class="verticals-grid">
+    <div class="vertical-tile">
+      <div class="vertical-icon">&#9881;</div>
+      <div class="vertical-name">Manufacturing</div>
+    </div>
+    <div class="vertical-tile">
+      <div class="vertical-icon">&#9951;</div>
+      <div class="vertical-name">Automotive</div>
+    </div>
+    <div class="vertical-tile">
+      <div class="vertical-icon">&#9889;</div>
+      <div class="vertical-name">Energy</div>
+    </div>
+    <div class="vertical-tile">
+      <div class="vertical-icon">&#9733;</div>
+      <div class="vertical-name">Financial Services</div>
+    </div>
+    <div class="vertical-tile">
+      <div class="vertical-icon">&#9784;</div>
+      <div class="vertical-name">Telco</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CAREER ─── -->
+<hr class="divider">
+<section id="career" class="fade-in">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">A pattern of building from zero.</h2>
+  <div class="timeline">
+
+    <div class="timeline-entry">
+      <div class="timeline-date">2024 — 2026</div>
+      <div class="timeline-content">
+        <h3>Oracle</h3>
+        <div class="timeline-role">AI GTM Lead → Senior Account Executive, Southern Germany</div>
+        <p class="timeline-desc">
+          Built the enterprise AI go-to-market strategy for Southern Germany from scratch — no existing playbook, no pipeline, no positioning. 
+          Delivered €8M in qualified pipeline within 150 days. Closed a €4M deal in Automotive. Promoted to Senior AE within 8 months.
+        </p>
+        <div class="timeline-tags">
+          <span>AI / GenAI / Cloud</span>
+          <span>Greenfield GTM</span>
+          <span>C-Level Engagement</span>
+          <span>MEDDPICC</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-entry">
+      <div class="timeline-date">2022 — 2024</div>
+      <div class="timeline-content">
+        <h3>HP Inc.</h3>
+        <div class="timeline-role">AI & Data Science Solutions Lead, Central Europe</div>
+        <p class="timeline-desc">
+          Intrapreneurial mandate to build a new Data Science business line across Central Europe. No customer base, no partners, no playbook. 
+          Built the partner ecosystem, enabled the existing salesforce, and established HP as a credible player in the Data Science segment.
+        </p>
+        <div class="timeline-tags">
+          <span>Data Science / ML Platforms</span>
+          <span>Intrapreneurship</span>
+          <span>Partner Ecosystem</span>
+          <span>Sales Enablement</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-entry">
+      <div class="timeline-date">2017 — 2022</div>
+      <div class="timeline-content">
+        <h3>DataArt</h3>
+        <div class="timeline-role">Business Development Director, DACH</div>
+        <p class="timeline-desc">
+          First dedicated business developer for the DACH market. Built brand awareness, trust, and pipeline from zero. 
+          Won complex enterprise deals with 9-month sales cycles, 12+ stakeholders, and 7-figure contract values. Pure hunter motion.
+        </p>
+        <div class="timeline-tags">
+          <span>Pure New Business</span>
+          <span>Complex Sales Cycles</span>
+          <span>Multi-Stakeholder</span>
+          <span>DACH Market Entry</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-entry">
+      <div class="timeline-date">2015 — 2017</div>
+      <div class="timeline-content">
+        <h3>Yieldify</h3>
+        <div class="timeline-role">Country Manager, DACH</div>
+        <p class="timeline-desc">
+          First hire in DACH for a London-based SaaS scale-up. Full P&L ownership, 
+          built the customer base from zero across e-commerce and retail verticals.
+        </p>
+        <div class="timeline-tags">
+          <span>SaaS Scale-up</span>
+          <span>First DACH Hire</span>
+          <span>P&L Ownership</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CASE STUDIES ─── -->
+<hr class="divider">
+<section id="cases" class="fade-in">
+  <div class="section-label">Case Studies</div>
+  <h2 class="section-title">Deals that define how I sell.</h2>
+  <div class="cases-grid">
+
+    <div class="case-card">
+      <div class="case-header">
+        <span class="case-company">Oracle — AI GTM Pipeline Build</span>
+        <span class="case-badge">Greenfield</span>
+      </div>
+      <div class="case-metrics">
+        <div>
+          <div class="case-metric-val">€8M</div>
+          <div class="case-metric-label">Pipeline in 150 days</div>
+        </div>
+        <div>
+          <div class="case-metric-val">€4M</div>
+          <div class="case-metric-label">Automotive deal closed</div>
+        </div>
+        <div>
+          <div class="case-metric-val">+268%</div>
+          <div class="case-metric-label">YoY pipeline growth</div>
+        </div>
+        <div>
+          <div class="case-metric-val">30</div>
+          <div class="case-metric-label">Target accounts defined</div>
+        </div>
+      </div>
+      <p class="case-narrative">
+        Oracle had launched new AI Cloud products with no established go-to-market for the German market. 
+        I built the branchspecific GTM strategy from scratch — defined ICPs, identified Top-30 accounts, 
+        established C-level relationships through executive briefings, and enabled the existing Oracle salesforce 
+        to position AI on the executive level. Result: promoted to Senior AE within 8 months.
+      </p>
+      <div class="case-meddpicc">
+        <span class="meddpicc-tag highlight">M — Metrics</span>
+        <span class="meddpicc-tag highlight">E — Econ. Buyer</span>
+        <span class="meddpicc-tag">D — Dec. Criteria</span>
+        <span class="meddpicc-tag">D — Dec. Process</span>
+        <span class="meddpicc-tag">P — Paper Process</span>
+        <span class="meddpicc-tag highlight">I — Identify Pain</span>
+        <span class="meddpicc-tag highlight">C — Champion</span>
+        <span class="meddpicc-tag">C — Competition</span>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-header">
+        <span class="case-company">HP — Data Science Business Line</span>
+        <span class="case-badge">Intrapreneurial Build</span>
+      </div>
+      <div class="case-metrics">
+        <div>
+          <div class="case-metric-val">3 yrs</div>
+          <div class="case-metric-label">Business line built</div>
+        </div>
+        <div>
+          <div class="case-metric-val">CEE</div>
+          <div class="case-metric-label">Territory coverage</div>
+        </div>
+        <div>
+          <div class="case-metric-val">Zero→Scale</div>
+          <div class="case-metric-label">Partner ecosystem built</div>
+        </div>
+      </div>
+      <p class="case-narrative">
+        HP had no dedicated sales structure for Data Science in Central Europe. I built the entire go-to-market 
+        from strategy through partner ecosystem to salesforce enablement. Positioned HP as a credible Data Science 
+        player, coached the existing sales teams, and created a repeatable motion that survived my departure.
+      </p>
+      <div class="case-meddpicc">
+        <span class="meddpicc-tag highlight">M — Metrics</span>
+        <span class="meddpicc-tag">E — Econ. Buyer</span>
+        <span class="meddpicc-tag highlight">D — Dec. Criteria</span>
+        <span class="meddpicc-tag">D — Dec. Process</span>
+        <span class="meddpicc-tag">P — Paper Process</span>
+        <span class="meddpicc-tag highlight">I — Identify Pain</span>
+        <span class="meddpicc-tag">C — Champion</span>
+        <span class="meddpicc-tag highlight">C — Competition</span>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-header">
+        <span class="case-company">DataArt — 12-Stakeholder Enterprise Deal</span>
+        <span class="case-badge">Complex Sale</span>
+      </div>
+      <div class="case-metrics">
+        <div>
+          <div class="case-metric-val">€1.2M+</div>
+          <div class="case-metric-label">Contract value</div>
+        </div>
+        <div>
+          <div class="case-metric-val">9 mo</div>
+          <div class="case-metric-label">Sales cycle</div>
+        </div>
+        <div>
+          <div class="case-metric-val">12</div>
+          <div class="case-metric-label">Stakeholders managed</div>
+        </div>
+        <div>
+          <div class="case-metric-val">3</div>
+          <div class="case-metric-label">Champions developed</div>
+        </div>
+      </div>
+      <p class="case-narrative">
+        Multi-threaded a 9-month enterprise deal navigating CFO, CTO, Head of Engineering, three Lead Architects, 
+        Legal, Procurement, IT Security, CISO, Head of HR, and a Board Member. Built three champions across different 
+        organizational levels. Started the paper process in parallel with commercial negotiations — saving 6 weeks. 
+        Quantified ROI at €2.5M in cost savings to close the CFO.
+      </p>
+      <div class="case-meddpicc">
+        <span class="meddpicc-tag highlight">M — Metrics</span>
+        <span class="meddpicc-tag highlight">E — Econ. Buyer</span>
+        <span class="meddpicc-tag highlight">D — Dec. Criteria</span>
+        <span class="meddpicc-tag highlight">D — Dec. Process</span>
+        <span class="meddpicc-tag highlight">P — Paper Process</span>
+        <span class="meddpicc-tag highlight">I — Identify Pain</span>
+        <span class="meddpicc-tag highlight">C — Champion</span>
+        <span class="meddpicc-tag highlight">C — Competition</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── MEDDPICC DEAL SCORER ─── -->
+<hr class="divider">
+<section id="scorer" class="fade-in">
+  <div class="section-label">Tool</div>
+  <h2 class="section-title">MEDDPICC Deal Scorer</h2>
+  <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.92rem; max-width: 600px;">
+    Score any enterprise deal across all 8 MEDDPICC dimensions. Built to qualify pipeline with rigor, not hope.
+  </p>
+
+  <div class="scorer-container">
+    <div class="scorer-header">
+      <h3>Qualify your deal</h3>
+      <p>Rate each dimension from 0 (not identified) to 3 (fully validated)</p>
+    </div>
+
+    <div class="scorer-body">
+      <div class="scorer-row">
+        <div class="scorer-letter">M</div>
+        <div class="scorer-info">
+          <h4>Metrics</h4>
+          <p>Quantifiable KPIs the customer will achieve. No metrics = no deal.</p>
+        </div>
+        <select class="scorer-select" data-dimension="metrics" onchange="updateScore()">
+          <option value="0">0 — None</option>
+          <option value="1">1 — Vague</option>
+          <option value="2">2 — Defined</option>
+          <option value="3">3 — Validated</option>
+        </select>
+      </div>
+
+      <div class="scorer-row">
+        <div class="scorer-letter">E</div>
+        <div class="scorer-info">
+          <h4>Economic Buyer</h4>
+          <p>Person with final budget authority. Identified, accessed, aligned?</p>
+        </div>
+        <select class="scorer-select" data-dimension="econ" onchange="updateScore()">
+          <option value="0">0 — Unknown</option>
+          <option value="1">1 — Identified</option>
+          <option value="2">2 — Accessed</option>
+          <option value="3">3 — Aligned</option>
+        </select>
+      </div>
+
+      <div class="scorer-row">
+        <div class="scorer-letter">D</div>
+        <div class="scorer-info">
+          <h4>Decision Criteria</h4>
+          <p>Technical, commercial, and organizational criteria the customer uses.</p>
+        </div>
+        <select class="scorer-select" data-dimension="criteria" onchange="updateScore()">
+          <option value="0">0 — Unknown</option>
+          <option value="1">1 — Partially known</option>
+          <option value="2">2 — Documented</option>
+          <option value="3">3 — Influenced</option>
+        </select>
+      </div>
+
+      <div class="scorer-row">
+        <div class="scorer-letter">D</div>
+        <div class="scorer-info">
+          <h4>Decision Process</h4>
+          <p>Steps, stakeholders, timeline, and approval gates to close.</p>
+        </div>
+        <select class="scorer-select" data-dimension="process" onchange="updateScore()">
+          <option value="0">0 — Unknown</option>
+          <option value="1">1 — Partial view</option>
+          <option value="2">2 — Mapped</option>
+          <option value="3">3 — Confirmed</option>
+        </select>
+      </div>
+
+      <div class="scorer-row">
+        <div class="scorer-letter">P</div>
+        <div class="scorer-info">
+          <h4>Paper Process</h4>
+          <p>Legal, procurement, security, compliance — the hidden deal killers.</p>
+        </div>
+        <select class="scorer-select" data-dimension="paper" onchange="updateScore()">
+          <option value="0">0 — Unknown</option>
+          <option value="1">1 — Aware</option>
+          <option value="2">2 — Engaged</option>
+          <option value="3">3 — In progress</option>
+        </select>
+      </div>
+
+      <div class="scorer-row">
+        <div class="scorer-letter">I</div>
+        <div class="scorer-info">
+          <h4>Identify Pain</h4>
+          <p>The acute, measurable business problem. Why act now?</p>
+        </div>
+        <select class="scorer-select" data-dimension="pain" onchange="updateScore()">
+          <option value="0">0 — No pain found</option>
+          <option value="1">1 — Surface pain</option>
+          <option value="2">2 — Quantified</option>
+          <option value="3">3 — Urgent & owned</option>
+        </select>
+      </div>
+
+      <div class="scorer-row">
+        <div class="scorer-letter">C</div>
+        <div class="scorer-info">
+          <h4>Champion</h4>
+          <p>Internal advocate who actively sells for you. Has influence, access, credibility.</p>
+        </div>
+        <select class="scorer-select" data-dimension="champion" onchange="updateScore()">
+          <option value="0">0 — None</option>
+          <option value="1">1 — Supporter</option>
+          <option value="2">2 — Advocate</option>
+          <option value="3">3 — Active champion</option>
+        </select>
+      </div>
+
+      <div class="scorer-row">
+        <div class="scorer-letter">C</div>
+        <div class="scorer-info">
+          <h4>Competition</h4>
+          <p>Competitors, status quo, do-nothing — and your differentiation.</p>
+        </div>
+        <select class="scorer-select" data-dimension="competition" onchange="updateScore()">
+          <option value="0">0 — Unknown</option>
+          <option value="1">1 — Aware</option>
+          <option value="2">2 — Differentiated</option>
+          <option value="3">3 — Winning</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="score-bar-container">
+      <div class="score-bar-bg">
+        <div class="score-bar-fill" id="scoreBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="scorer-result">
+      <div class="score-display">
+        <div class="score-number" id="scoreNumber" style="color: var(--red);">0</div>
+        <div class="score-max">/ 24</div>
+      </div>
+      <div class="score-verdict">
+        <div class="verdict-label">Qualification</div>
+        <div class="verdict-text" id="verdictText" style="color: var(--red);">Unqualified</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--border); background: var(--bg-card);">
+    <p style="font-size: 0.78rem; color: var(--text-dim); line-height: 1.7;">
+      <strong style="color: var(--text-muted);">Scoring Guide:</strong>&nbsp;&nbsp;
+      <span style="color: var(--red);">0–8 Unqualified</span> · 
+      <span style="color: var(--orange);">9–14 Developing</span> · 
+      <span style="color: var(--blue);">15–19 Qualified</span> · 
+      <span style="color: var(--green);">20–24 Commit</span>&nbsp;&nbsp;|&nbsp;&nbsp;
+      Key rule: No Metrics + No Pain = No Deal, regardless of total score.
+    </p>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<hr class="divider">
+<section id="contact" class="contact-section fade-in">
+  <div class="section-label" style="justify-content: center;">Get in touch</div>
+  <h2>Let's talk <em>AI&nbsp;revenue.</em></h2>
+  <p style="color: var(--text-muted); max-width: 480px; margin: 0 auto; font-size: 0.95rem;">
+    Looking for my next greenfield AI sales role in DACH. 
+    If you're scaling an AI platform into German enterprise — I'm the person who builds that from zero.
+  </p>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/friedrichstahl/" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:friedrich.stahl@example.com" class="contact-link">Email</a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p class="footer-built">
+    Built with <a href="https://claude.ai" target="_blank" rel="noopener">Claude Code</a> by Anthropic &nbsp;·&nbsp; © 2026 Friedrich Stahl
+  </p>
+</footer>
+
+<script>
+  // ─── MEDDPICC SCORER LOGIC ───
+  function updateScore() {
+    const selects = document.querySelectorAll('.scorer-select');
+    let total = 0;
+    let metrics = 0, pain = 0;
+
+    selects.forEach(s => {
+      const val = parseInt(s.value);
+      total += val;
+      if (s.dataset.dimension === 'metrics') metrics = val;
+      if (s.dataset.dimension === 'pain') pain = val;
+    });
+
+    const scoreNum = document.getElementById('scoreNumber');
+    const verdictText = document.getElementById('verdictText');
+    const scoreBar = document.getElementById('scoreBar');
+
+    scoreNum.textContent = total;
+    scoreBar.style.width = (total / 24 * 100) + '%';
+
+    let color, verdict;
+    // Override: no metrics + no pain = unqualified
+    if (metrics === 0 && pain === 0 && total > 8) {
+      color = 'var(--red)';
+      verdict = 'No Metrics + No Pain';
+      scoreBar.style.background = 'var(--red)';
+    } else if (total <= 8) {
+      color = 'var(--red)';
+      verdict = 'Unqualified';
+      scoreBar.style.background = 'var(--red)';
+    } else if (total <= 14) {
+      color = 'var(--orange)';
+      verdict = 'Developing';
+      scoreBar.style.background = 'var(--orange)';
+    } else if (total <= 19) {
+      color = 'var(--blue)';
+      verdict = 'Qualified';
+      scoreBar.style.background = 'var(--blue)';
+    } else {
+      color = 'var(--green)';
+      verdict = 'Commit';
+      scoreBar.style.background = 'var(--green)';
+    }
+
+    scoreNum.style.color = color;
+    verdictText.style.color = color;
+    verdictText.textContent = verdict;
+  }
+
+  // ─── SCROLL ANIMATIONS ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
